@@ -44,6 +44,22 @@
     if(prior)prior.outerHTML=head;
     var priorFooter=document.querySelector('footer');
     if(priorFooter)priorFooter.outerHTML=foot;
+    // Agency introduction for the four primary service categories. Existing guides and referrals remain intact.
+    var categoryIntros={
+      'business-registration.html':{title:'Plan your business launch with more clarity.',copy:'Compare formation routes and independent providers, or send an inquiry about your business setup questions.',service:'formation'},
+      'website-hosting.html':{title:'Build a stronger digital foundation.',copy:'Explore hosting, domains and website tools. Have a new website project? Tell us what you need.',service:'website'},
+      'ai-seo.html':{title:'Turn digital tools into measurable priorities.',copy:'Explore SEO, AI and marketing resources, or submit a request to discuss a growth project.',service:'seo'},
+      'vpn-security.html':{title:'Make informed choices about online security.',copy:'Find security and privacy resources, compare providers and share questions about a digital project.',service:'security'}
+    };
+    var agencyIntro=categoryIntros[path],mainElement=document.querySelector('main');
+    if(agencyIntro&&mainElement&&!document.getElementById('hl-agency-category')){
+      var agencyBanner=document.createElement('section');
+      agencyBanner.className='hl-agency-category';
+      agencyBanner.id='hl-agency-category';
+      agencyBanner.setAttribute('aria-label','Highlink agency solutions');
+      agencyBanner.innerHTML='<div class="hl-container"><div><span class="hl-agency-category-kicker">HIGHLINK / BUSINESS & DIGITAL SOLUTIONS</span><h2>'+e(agencyIntro.title)+'</h2><p>'+e(agencyIntro.copy)+'</p></div><div class="hl-agency-category-actions"><a class="hl-agency-category-primary" href="/request-solution.html?service='+agencyIntro.service+'">Request a solution →</a><a class="hl-agency-category-secondary" href="/solutions.html">All solutions</a></div></div>';
+      mainElement.parentNode.insertBefore(agencyBanner,mainElement);
+    }
     // Keep an affiliate disclosure beside sponsored provider comparisons, not only in the footer.
     var paidProviderLink=document.querySelector('.provider-card a[rel~="sponsored"]');
     if(paidProviderLink){
