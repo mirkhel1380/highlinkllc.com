@@ -74,3 +74,13 @@ html[data-hl-theme="light"] .hx .hx-hero{background:#fff!important}
 html[data-hl-theme="dark"] .hx .hx-hero{background:#101c2d!important}
 html[data-hl-theme] .hx .hx-hero:before,html[data-hl-theme] .hx .hx-hero:after{background:none!important}
 html[data-hl-theme] .hx .ring3{background:transparent!important}
+
+/* Give the orbit breathing room below navigation and remove remaining colored fills. */
+.hx .hx-hero{padding-top:clamp(100px,9vw,138px)!important}
+.hx .hx-orbit{margin-top:28px;margin-bottom:12px;background:transparent!important;box-shadow:none!important}
+.hx .hx-orbit:before,.hx .hx-orbit:after{background:none!important;box-shadow:none!important}
+.hx .hx-ring{background:transparent!important}
+html[data-hl-theme="light"] .hx .hx-center,html[data-hl-theme="light"] .hx .hx-float{background:#fff!important;border:1px solid #dce5ef;box-shadow:3px 6px 0 #e3e9f0,0 12px 25px #183b6912}
+html[data-hl-theme="dark"] .hx .hx-center,html[data-hl-theme="dark"] .hx .hx-float{background:#162a40!important;border:1px solid #30465f;box-shadow:3px 6px 0 #0c1828,0 12px 25px #0003;color:#9bc3f6}
+html[data-hl-theme="dark"] .hx .hx-float b{color:#edf4fd}
+@media(max-width:780px){.hx .hx-hero{padding-top:66px!important}.hx .hx-orbit{margin-top:20px;margin-bottom:12px}}
