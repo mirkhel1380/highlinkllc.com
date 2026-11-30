@@ -68,3 +68,9 @@ html[data-hl-theme="dark"] .hx .hx-guide-art{background:linear-gradient(140deg,#
 .hx .hx-ring{border-color:#9eb6d455}.hx .ring3{background:#dce8f52b}
 html[data-hl-theme="dark"] .hx .hx-ring{border-color:#779ac16b}
 html[data-hl-theme="dark"] .hx .ring3{background:#7697bc17}
+
+/* Remove colored glow behind the main hero; retain the orbit artwork. */
+html[data-hl-theme="light"] .hx .hx-hero{background:#fff!important}
+html[data-hl-theme="dark"] .hx .hx-hero{background:#101c2d!important}
+html[data-hl-theme] .hx .hx-hero:before,html[data-hl-theme] .hx .hx-hero:after{background:none!important}
+html[data-hl-theme] .hx .ring3{background:transparent!important}
