@@ -1069,3 +1069,15 @@ html[data-hl-theme="dark"] .hl-detail .hl-affiliate-near-grid a{color:#a2ccff!im
 .hl-site .hl-agency-category-secondary{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)}
 @media(max-width:900px){.hl-site .hl-agency-category>.hl-container{flex-direction:column;align-items:flex-start;gap:18px}.hl-site .hl-agency-category-actions{width:100%}}
 @media(max-width:480px){.hl-site .hl-agency-category-actions a{width:100%}}
+
+/* Highlink soft corporate navigation refresh */
+.hl-header .hl-announcement{display:flex;justify-content:center;align-items:center;gap:12px;min-height:35px;padding:6px 42px 6px 16px;position:relative;background:#152c48;color:#e9f1fc;font-size:12px;line-height:1.5;text-align:center}
+.hl-header .hl-announce-mark{color:#b6d3fa}
+.hl-header .hl-announcement a{color:#fff!important;font-size:11px;font-weight:750;text-decoration:none!important;border:1px solid #8098b5;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.hl-header .hl-announcement button{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:none;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px}
+.hl-header .hl-brand-name{letter-spacing:-.055em;font-size:25px;font-weight:850}
+.hl-header .hl-cta{background:#173b68!important;box-shadow:none!important}
+.hl-header .hl-nav-shell{gap:12px}
+.hl-header .hl-nav>a:not(.hl-cta),.hl-header .hl-trigger{padding-left:10px;padding-right:10px}
+@media(max-width:820px){.hl-header .hl-announcement{font-size:10px;gap:6px;min-height:39px;padding-right:33px}.hl-header .hl-announcement a{font-size:10px;padding:2px 6px}.hl-header .hl-announcement button{right:3px}.hl-header .hl-announce-mark{display:none}}
+@media(max-width:370px){.hl-header .hl-announcement a{white-space:normal}}
