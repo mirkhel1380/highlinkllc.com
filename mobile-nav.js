@@ -20,7 +20,7 @@
       ]},
       {label:'Company',id:'company',cols:[
         ['Highlink','about.html',[['About Highlink','about.html'],['Contact Us','contact.html']]],
-        ['Information','solutions.html',[['All Solutions','solutions.html'],['Request a Solution','request-solution.html'],['Privacy Policy','privacy-policy.html'],['Terms & Conditions','terms.html'],['Commercial disclosures','affiliate-disclosure.html']]]
+        ['Information','solutions.html',[['All Solutions','solutions.html'],['Request a Solution','request-solution.html'],['Privacy Policy','privacy-policy.html'],['Terms & Conditions','terms.html']]]
       ]}
     ];
     function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -38,40 +38,21 @@
       column('Business',[['Business Registration','business-registration.html'],['USA Business','usa-business-registration.html'],['UK Business','uk-business-registration.html'],['LLC Formation','llc-formation.html']])+
       column('Website',[['Website & Hosting','website-hosting.html'],['Website Builders','website-builders.html'],['Domain Services','domain-services.html'],['Cloud Hosting','cloud-hosting.html']])+
       column('Tools',[['Resource Finder','resource-finder.html'],['AI & SEO','ai-seo.html'],['Moz Pro & Local','seo-tools.html'],['VPN & Security','vpn-security.html'],['Business Guides','blog.html']])+
-      column('Company',[['Agency Solutions','solutions.html'],['Request a Project','request-solution.html'],['About','about.html'],['Contact','contact.html'],['Commercial disclosures','affiliate-disclosure.html'],['Privacy','privacy-policy.html'],['Terms','terms.html']])+
+      column('Company',[['Agency Solutions','solutions.html'],['Request a Project','request-solution.html'],['About','about.html'],['Contact','contact.html'],['Privacy','privacy-policy.html'],['Terms','terms.html']])+
       '</div><div class="hl-foot-bottom"><span>© 2026 Highlink. All rights reserved.</span><span>Business &amp; Technology Solutions</span></div></div></footer>';
     var prior=document.querySelector('header');
     if(prior)prior.outerHTML=head;
     var priorFooter=document.querySelector('footer');
     if(priorFooter)priorFooter.outerHTML=foot;
-    // Agency introduction for the five main service entry points. Existing guides and referrals remain intact.
-    var categoryIntros={
-      'business-registration.html':{title:'Plan your business launch with more clarity.',copy:'Compare formation routes and independent providers, or send an inquiry about your business setup questions.',service:'formation'},
-      'website-hosting.html':{title:'Build a stronger digital foundation.',copy:'Explore hosting, domains and website tools. Have a new website project? Tell us what you need.',service:'website'},
-      'ai-seo.html':{title:'Turn digital tools into measurable priorities.',copy:'Explore SEO, AI and marketing resources, or submit a request to discuss a growth project.',service:'seo'},
-      'ai-tools.html':{title:'Explore practical AI and automation solutions.',copy:'Compare productivity and AI tools, or outline a chatbot or automation project for individual review.',service:'automation'},
-      'vpn-security.html':{title:'Make informed choices about online security.',copy:'Find security and privacy resources, compare providers and share questions about a digital project.',service:'security'}
-    };
-    var agencyIntro=categoryIntros[path],mainElement=document.querySelector('main');
-    if(agencyIntro&&mainElement&&!document.getElementById('hl-agency-category')){
-      var agencyBanner=document.createElement('section');
-      agencyBanner.className='hl-agency-category';
-      agencyBanner.id='hl-agency-category';
-      agencyBanner.setAttribute('aria-label','Highlink agency solutions');
-      agencyBanner.innerHTML='<div class="hl-container"><div><span class="hl-agency-category-kicker">HIGHLINK / BUSINESS & DIGITAL SOLUTIONS</span><h2>'+e(agencyIntro.title)+'</h2><p>'+e(agencyIntro.copy)+'</p></div><div class="hl-agency-category-actions"><a class="hl-agency-category-primary" href="/request-solution.html?service='+agencyIntro.service+'">Request a solution →</a><a class="hl-agency-category-secondary" href="/solutions.html">All solutions</a></div></div>';
-      mainElement.parentNode.insertBefore(agencyBanner,mainElement);
-    }
-    // Keep an affiliate disclosure beside sponsored provider comparisons, not only in the footer.
-    var paidProviderLink=document.querySelector('.provider-card a[rel~="sponsored"]');
-    if(paidProviderLink){
-      var providerGrid=paidProviderLink.closest('.grid-2,.grid-3,.llc-provider-grid');
-      if(providerGrid && !providerGrid.parentNode.querySelector('.hl-affiliate-near-grid')){
-        var notice=document.createElement('p');
-        notice.className='hl-affiliate-near-grid';
-        notice.innerHTML='Some provider links below are paid affiliate links. Highlink may earn a commission from qualifying purchases. <a href="/affiliate-disclosure.html">How affiliate links work</a>.';
-        providerGrid.parentNode.insertBefore(notice,providerGrid);
-      }
-    }
+    // Use the existing page masthead rather than injecting a duplicate heading.
+    // A short commercial notice stays directly with each sponsored action.
+    document.querySelectorAll('main a[rel~="sponsored"]').forEach(function(link){
+      if(link.parentElement.querySelector('.hl-commercial-caption'))return;
+      var note=document.createElement('small');
+      note.className='hl-commercial-caption';
+      note.textContent='Highlink may earn a commission from this link.';
+      link.insertAdjacentElement('afterend',note);
+    });
     var h=document.querySelector('header.hl-header');
     if(!h)return;
     var themeToggle=h.querySelector('.hl-theme-button');
