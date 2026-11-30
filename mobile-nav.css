@@ -1125,3 +1125,17 @@ html[data-hl-theme] body.hl-site .hl-commercial-caption{display:block!important;
 html[data-hl-theme] body.hl-site :is(.hl-cover-actions a:first-child,.ag-page .btn.primary){background:#214d83!important;color:#fff!important}
 html[data-hl-theme] body.hl-site :is(.hl-cover-actions a:nth-child(2),.ag-page .btn.secondary){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 @media(max-width:820px){html[data-hl-theme] body.hl-site .hl-header .hl-nav-shell{min-height:64px;height:64px;padding-inline:18px!important}html[data-hl-theme] body.hl-site:not(.hl-home) :is(section.hero,div.hero,section.hl-cover,div.hl-cover,.ag-page .intro,.hl-page-hero){padding-block:48px!important;min-height:0}}
+
+/* Plain, theme-matched mastheads and footer. */
+html[data-hl-theme="light"] body.hl-site:not(.hl-home) :is(.hero,.hl-cover,.ag-page .intro,.hl-page-hero){background:#fff!important}
+html[data-hl-theme="dark"] body.hl-site:not(.hl-home) :is(.hero,.hl-cover,.ag-page .intro,.hl-page-hero){background:#101c2d!important}
+html[data-hl-theme] body.hl-site:not(.hl-home) :is(.hero,.hl-cover,.ag-page .intro,.hl-page-hero):before,
+html[data-hl-theme] body.hl-site:not(.hl-home) :is(.hero,.hl-cover,.ag-page .intro,.hl-page-hero):after{background:none!important;opacity:0!important}
+html[data-hl-theme="light"] body.hl-site header.hl-header{background:#fff!important;box-shadow:none!important}
+html[data-hl-theme="light"] body.hl-site footer.hl-footer{background:#fff!important;color:#536781!important;border-top:1px solid #dbe5f1!important}
+html[data-hl-theme="light"] body.hl-site .hl-footer .hl-foot-logo,html[data-hl-theme="light"] body.hl-site .hl-footer h4{color:#17304e!important}
+html[data-hl-theme="light"] body.hl-site .hl-footer :is(.hl-foot-intro,.hl-foot-bottom){color:#536781!important}
+html[data-hl-theme="light"] body.hl-site .hl-footer a{color:#395675!important}
+html[data-hl-theme="light"] body.hl-site .hl-footer .hl-foot-mail,html[data-hl-theme="light"] body.hl-site .hl-footer a:hover{color:#2057a1!important}
+html[data-hl-theme="light"] body.hl-site .hl-footer .hl-foot-bottom{border-top-color:#dbe5f1!important}
+html[data-hl-theme="dark"] body.hl-site footer.hl-footer{background:#050d1b!important}
