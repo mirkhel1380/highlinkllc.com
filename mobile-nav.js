@@ -44,11 +44,12 @@
     if(prior)prior.outerHTML=head;
     var priorFooter=document.querySelector('footer');
     if(priorFooter)priorFooter.outerHTML=foot;
-    // Agency introduction for the four primary service categories. Existing guides and referrals remain intact.
+    // Agency introduction for the five main service entry points. Existing guides and referrals remain intact.
     var categoryIntros={
       'business-registration.html':{title:'Plan your business launch with more clarity.',copy:'Compare formation routes and independent providers, or send an inquiry about your business setup questions.',service:'formation'},
       'website-hosting.html':{title:'Build a stronger digital foundation.',copy:'Explore hosting, domains and website tools. Have a new website project? Tell us what you need.',service:'website'},
       'ai-seo.html':{title:'Turn digital tools into measurable priorities.',copy:'Explore SEO, AI and marketing resources, or submit a request to discuss a growth project.',service:'seo'},
+      'ai-tools.html':{title:'Explore practical AI and automation solutions.',copy:'Compare productivity and AI tools, or outline a chatbot or automation project for individual review.',service:'automation'},
       'vpn-security.html':{title:'Make informed choices about online security.',copy:'Find security and privacy resources, compare providers and share questions about a digital project.',service:'security'}
     };
     var agencyIntro=categoryIntros[path],mainElement=document.querySelector('main');
