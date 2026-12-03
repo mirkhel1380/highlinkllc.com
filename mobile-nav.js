@@ -75,7 +75,9 @@
       try{localStorage.setItem('hl-theme',mode)}catch(ignore){}
     });
     var nav=h.querySelector('.hl-nav'),toggle=h.querySelector('.hl-hamburger'),shade=h.querySelector('.hl-shade'),menus=[].slice.call(h.querySelectorAll('.hl-menu'));
-    function setMenu(m,open){m.classList.toggle('is-open',open);m.querySelector('button').setAttribute('aria-expanded',open?'true':'false')}
+    var hoverTimers=new Map();
+    function cancelClose(m){clearTimeout(hoverTimers.get(m));hoverTimers.delete(m)}
+    function setMenu(m,open){cancelClose(m);m.classList.toggle('is-open',open);m.querySelector('button').setAttribute('aria-expanded',open?'true':'false')}
     function closeMenus(except){menus.forEach(function(m){if(m!==except)setMenu(m,false)})}
     function closeNav(){
       nav.classList.remove('hl-nav-open');shade.classList.remove('is-visible');
@@ -85,8 +87,10 @@
     menus.forEach(function(m){
       var b=m.querySelector('.hl-trigger');
       b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var open=!m.classList.contains('is-open');closeMenus(m);setMenu(m,open)});
-      m.addEventListener('mouseenter',function(){if(matchMedia('(min-width:821px) and (hover:hover)').matches){closeMenus(m);setMenu(m,true)}});
-      m.addEventListener('mouseleave',function(){if(innerWidth>820)setMenu(m,false)});
+      m.addEventListener('mouseenter',function(){if(matchMedia('(min-width:821px) and (hover:hover)').matches){cancelClose(m);closeMenus(m);setMenu(m,true)}});
+      m.addEventListener('mouseleave',function(){if(matchMedia('(min-width:821px) and (hover:hover)').matches){cancelClose(m);hoverTimers.set(m,setTimeout(function(){if(!m.matches(':hover')&&!m.contains(document.activeElement))setMenu(m,false)},350))}});
+      m.addEventListener('focusin',function(){cancelClose(m);closeMenus(m);setMenu(m,true)});
+      m.addEventListener('focusout',function(ev){if(!m.contains(ev.relatedTarget)&&!m.matches(':hover'))setMenu(m,false)});
     });
     toggle.addEventListener('click',function(){
       if(nav.classList.contains('hl-nav-open')){closeNav();return}
