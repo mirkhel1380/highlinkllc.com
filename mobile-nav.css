@@ -1183,3 +1183,12 @@ html[data-hl-theme="dark"] body.hl-site footer.hl-footer{background:#050d1b!impo
 .hl-footer .hl-foot-intro{font-size:13px!important}
 @media(max-width:820px){html[data-hl-theme] body.hl-site .hl-header .hl-nav-shell{min-height:66px;gap:10px;padding-inline:18px!important}.hl-header .hl-menu-title{min-height:0}.hl-header .hl-menu-end{flex-direction:column;gap:5px}.hl-header .hl-menu-panel{padding:0!important}html[data-hl-theme] body.hl-site .hl-menu-inner{padding:12px!important}html[data-hl-theme] body.hl-site:not(.hl-home) :is(.hero,.hl-cover,.ag-page .intro,.hl-page-hero){padding-block:48px!important}}
 @media(prefers-reduced-motion:reduce){.hl-header *,.hl-footer *{transition:none!important}}
+
+/* Match the entire backdrop of the rounded navigation to the page hero. */
+html[data-hl-theme="dark"] body.hl-site header.hl-header{background:#101c2d!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important}
+html[data-hl-theme="light"] body.hl-site header.hl-header{background:#fff!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important}
+html[data-hl-theme] body.hl-site header.hl-header::before,html[data-hl-theme] body.hl-site header.hl-header::after{content:none!important;background:none!important;box-shadow:none!important}
+html[data-hl-theme] body.hl-site header.hl-header .hl-nav-shell::before,html[data-hl-theme] body.hl-site header.hl-header .hl-nav-shell::after{content:none!important;background:none!important;box-shadow:none!important}
+html[data-hl-theme="dark"] body.hl-site header.hl-header .hl-nav-shell{background:#101c2d!important;background-image:none!important;box-shadow:none!important}
+html[data-hl-theme="light"] body.hl-site header.hl-header .hl-nav-shell{background:#fff!important;background-image:none!important;box-shadow:none!important}
+.hl-announcement{display:none!important}
