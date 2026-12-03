@@ -1192,3 +1192,15 @@ html[data-hl-theme] body.hl-site header.hl-header .hl-nav-shell::before,html[dat
 html[data-hl-theme="dark"] body.hl-site header.hl-header .hl-nav-shell{background:#101c2d!important;background-image:none!important;box-shadow:none!important}
 html[data-hl-theme="light"] body.hl-site header.hl-header .hl-nav-shell{background:#fff!important;background-image:none!important;box-shadow:none!important}
 .hl-announcement{display:none!important}
+
+/* Floating dark capsule in both themes, inspired by Zikap's single header. */
+html[data-hl-theme] body.hl-site header.hl-header{padding:12px 22px 10px!important;box-sizing:border-box!important}
+html[data-hl-theme] body.hl-site header.hl-header .hl-nav-shell{background:#0f172a!important;background-image:none!important;border:1px solid #33415b!important;border-radius:999px!important;box-shadow:none!important;color:#eef4ff!important;max-width:1300px!important}
+html[data-hl-theme] body.hl-site .hl-header .hl-brand,html[data-hl-theme] body.hl-site .hl-header .hl-brand-name,html[data-hl-theme] body.hl-site .hl-header .hl-brand-name em{color:#fff!important}
+html[data-hl-theme] body.hl-site .hl-header .hl-theme-button,html[data-hl-theme] body.hl-site .hl-header .hl-hamburger{background:#1b304e!important;border-color:#344865!important;color:#e2edff!important}
+@media(min-width:821px){
+html[data-hl-theme] body.hl-site .hl-header .hl-nav{background:transparent!important}
+html[data-hl-theme] body.hl-site .hl-header .hl-nav>a:not(.hl-cta),html[data-hl-theme] body.hl-site .hl-header .hl-trigger{color:#dce7f5!important}
+html[data-hl-theme] body.hl-site .hl-header .hl-nav>a:not(.hl-cta):hover,html[data-hl-theme] body.hl-site .hl-header .hl-trigger:hover,html[data-hl-theme] body.hl-site .hl-header .hl-menu.is-open>.hl-trigger,html[data-hl-theme] body.hl-site .hl-header .hl-nav>a[aria-current="page"]{background:#1c3556!important;color:#b7d5ff!important}
+}
+@media(max-width:820px){html[data-hl-theme] body.hl-site header.hl-header{padding:10px 12px 8px!important}}
