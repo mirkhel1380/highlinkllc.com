@@ -52,6 +52,8 @@
     // Use the existing page masthead rather than injecting a duplicate heading.
     // A short commercial notice stays directly with each sponsored action.
     document.querySelectorAll('main a[rel~="sponsored"]').forEach(function(link){
+      // Comparison tables have their own shared commercial disclosure.
+      if(link.closest('.hl-compare') && link.closest('.hl-compare').textContent.includes('Some provider links may earn Highlink a commission.'))return;
       if(link.parentElement.querySelector('.hl-commercial-caption'))return;
       var note=document.createElement('small');
       note.className='hl-commercial-caption';
