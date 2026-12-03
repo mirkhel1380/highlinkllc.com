@@ -99,12 +99,6 @@
     document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeNav();toggle.focus()}});
     window.addEventListener('resize',function(){if(innerWidth>820)closeNav()});
 
-    // A dismissible announcement, visible on arrival without covering content.
-    var announcement=document.createElement('div');
-    announcement.className='hl-announcement';
-    announcement.innerHTML='<span class="hl-announce-mark" aria-hidden="true">✦</span><span>Explore our business, web, SEO and technology solutions.</span><a href="/solutions.html">Explore services →</a><button type="button" aria-label="Dismiss announcement">×</button>';
-    var dismissed=false;try{dismissed=sessionStorage.getItem('hl-announcement-v5')==='1'}catch(ignore){}
-    if(!dismissed){h.insertBefore(announcement,h.firstChild);announcement.querySelector('button').addEventListener('click',function(){announcement.remove();try{sessionStorage.setItem('hl-announcement-v5','1')}catch(ignore){}})}
 
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
