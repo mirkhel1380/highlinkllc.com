@@ -1213,3 +1213,13 @@ html[data-hl-theme="dark"] body.hl-site .hl-header .hl-theme-button,html[data-hl
 html[data-hl-theme="dark"] body.hl-site .hl-header .hl-nav>a:not(.hl-cta),html[data-hl-theme="dark"] body.hl-site .hl-header .hl-trigger{color:#263e59!important}
 html[data-hl-theme="dark"] body.hl-site .hl-header .hl-nav>a:not(.hl-cta):hover,html[data-hl-theme="dark"] body.hl-site .hl-header .hl-trigger:hover,html[data-hl-theme="dark"] body.hl-site .hl-header .hl-menu.is-open>.hl-trigger,html[data-hl-theme="dark"] body.hl-site .hl-header .hl-nav>a[aria-current="page"]{background:#eaf1f8!important;color:#2057a1!important}
 }
+
+/* Continuous pointer path from desktop trigger to its dropdown. */
+@media(min-width:821px) and (hover:hover) and (pointer:fine){
+.hl-header .hl-menu{align-self:stretch;display:flex;align-items:center}
+.hl-header .hl-nav{align-self:stretch;align-items:stretch}
+.hl-header .hl-nav>a{align-self:center}
+.hl-header .hl-menu-panel,.hl-header .hl-menu--small .hl-menu-panel{top:calc(100% - 2px)!important;padding-top:10px!important}
+.hl-header .hl-menu.is-open>.hl-menu-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.hl-header .hl-trigger:hover{transform:none!important}
+}
