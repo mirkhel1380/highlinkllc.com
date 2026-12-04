@@ -50,16 +50,6 @@
     var priorFooter=document.querySelector('footer');
     if(priorFooter)priorFooter.outerHTML=foot;else document.body.insertAdjacentHTML('beforeend',foot);
     // Use the existing page masthead rather than injecting a duplicate heading.
-    // A short commercial notice stays directly with each sponsored action.
-    document.querySelectorAll('main a[rel~="sponsored"]').forEach(function(link){
-      // Comparison tables have their own shared commercial disclosure.
-      if(link.closest('.hl-compare') && link.closest('.hl-compare').textContent.includes('Some provider links may earn Highlink a commission.'))return;
-      if(link.parentElement.querySelector('.hl-commercial-caption'))return;
-      var note=document.createElement('small');
-      note.className='hl-commercial-caption';
-      note.textContent='Highlink may earn a commission from this link.';
-      link.insertAdjacentElement('afterend',note);
-    });
     document.querySelectorAll('.hl-compare').forEach(function(section){
       var options=section.querySelector('.hl-compare-options'),heads=Array.from(section.querySelectorAll('thead [data-provider]'));
       if(!options||heads.length<2)return;
