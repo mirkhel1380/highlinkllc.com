@@ -1303,3 +1303,18 @@ html[data-hl-theme] body.hl-site :is(.hl-contact-field,.ag-page .field) :is(inpu
   -webkit-text-fill-color:var(--hl-muted);
   opacity:1;
 }
+
+/* Editorial illustrations above article content. */
+.hl-article-visual {
+  max-width:560px;
+  margin:0 auto 24px;
+}
+.hl-article-visual img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:310px;
+  object-fit:cover;
+  border:1px solid var(--hl-border, #dce5ef);
+  border-radius:14px;
+}
